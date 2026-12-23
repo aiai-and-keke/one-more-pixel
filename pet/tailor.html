@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裁缝铺</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath fill='%23d97757' d='M3 1h8v6H3zM1 4h2v2H1zM11 4h2v2h-2zM3 7h1v2H3zM5 7h1v2H5zM8 7h1v2H8zM10 7h1v2h-1z'/%3E%3Cpath fill='%232b1d18' d='M4 3h1v2H4zM9 3h1v2H9z'/%3E%3Cpath fill='%23ff7fa8' d='M5 0h4v1H5z'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#fff7ef; --card:#ffffff; --line:#f0d9cc; --ink:#5a382c; --soft:#a07c6e; --orange:#d97757; --pink:#e58aa8; --pinkbg:#ffe9f1; --deep:#2b1d18; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif; }
+header { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:18px 24px 6px; }
+h1 { margin:0; font-size:24px; letter-spacing:1px; color:var(--orange); }
+header .sub { color:var(--soft); }
+#link { margin-left:auto; padding:3px 12px; border-radius:99px; background:var(--pinkbg); color:#b0496c; font-size:13px; }
+#link.off { background:#f3e6e0; color:#9a7a6c; }
+main { display:flex; gap:18px; padding:10px 24px 28px; align-items:flex-start; flex-wrap:wrap; }
+.card { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:14px; }
+.stage { flex:1 1 560px; min-width:0; max-width:760px; }
+.side { flex:1 1 300px; min-width:0; max-width:400px; display:flex; flex-direction:column; gap:14px; }
+.tabs { display:flex; gap:8px; margin-bottom:10px; }
+.tab { flex:1; text-align:left; padding:8px 12px; border:2px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); cursor:pointer; font:inherit; }
+.tab b { display:block; }
+.tab span { font-size:12px; color:var(--soft); }
+.tab.on { border-color:var(--pink); background:var(--pinkbg); }
+.tools { display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.grp { display:inline-flex; gap:6px; flex-wrap:nowrap; }
+button { font:inherit; color:var(--ink); }
+.t { border:2px solid var(--line); background:#fff; border-radius:10px; padding:5px 10px; cursor:pointer; white-space:nowrap; }
+.t:hover { border-color:#e6bfae; }
+.t.on { border-color:var(--orange); background:#ffeadf; color:#a8492b; }
+.t.rub { border-color:var(--pink); }
+.t.rub.on { background:var(--pinkbg); color:#b0496c; border-color:#d9668a; }
+.tip { margin-top:4px; color:#b0496c; font-size:13px; }
+.t:disabled { opacity:.4; cursor:default; }
+.t kbd { font:11px/1 Consolas,monospace; color:var(--soft); margin-left:4px; }
+#wrap { position:relative; width:100%; }
+#cv { display:block; width:100%; height:auto; border-radius:12px; border:2px solid var(--line); touch-action:none; cursor:crosshair; image-rendering:pixelated; }
+.hint { margin-top:8px; color:var(--soft); font-size:13px; min-height:20px; }
+h2 { margin:0 0 8px; font-size:15px; color:var(--orange); }
+.pal { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; }
+.sw { aspect-ratio:1; border-radius:7px; border:2px solid rgba(90,56,44,.18); cursor:pointer; padding:0; }
+.sw.on { outline:3px solid var(--deep); outline-offset:1px; }
+.mine { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.mine input[type=color] { width:44px; height:32px; border:2px solid var(--line); border-radius:8px; padding:0; background:#fff; cursor:pointer; }
+#recent { display:flex; gap:5px; }
+#recent .sw { width:24px; }
+.look { display:flex; gap:12px; align-items:center; }
+#pv { border-radius:12px; border:2px solid var(--line); image-rendering:pixelated; width:264px; height:192px; max-width:calc(100% - 40px); flex:0 1 auto; }
+.dots { display:flex; flex-direction:column; gap:8px; }
+.dot { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; }
+.dot.on { border-color:var(--deep); }
+label.f { display:block; font-size:13px; color:var(--soft); margin:8px 0 3px; }
+input[type=text], textarea { width:100%; border:2px solid var(--line); border-radius:10px; padding:7px 10px; font:inherit; color:var(--ink); background:#fffdfb; }
+textarea { resize:vertical; min-height:64px; }
+input[type=text]:focus, textarea:focus { outline:none; border-color:var(--pink); }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+.big { border:0; border-radius:12px; padding:9px 16px; background:var(--orange); color:#fff; font-weight:bold; cursor:pointer; }
+.big:hover { background:#c9694a; }
+.big.alt { background:#fff; color:var(--orange); border:2px solid var(--orange); }
+.big:disabled { background:#e8cfc4; cursor:default; }
+.chk { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--ink); cursor:pointer; }
+#msg { font-size:13px; color:#b0496c; min-height:20px; margin-top:6px; }
+#closet { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; }
+.it { border:2px solid var(--line); border-radius:12px; padding:8px; background:#fffdfb; }
+.it.on { border-color:var(--pink); }
+.it canvas { display:block; width:100%; height:auto; border-radius:8px; background:#fff7ef; image-rendering:pixelated; }
+.it .nm { font-weight:bold; margin:5px 0 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.it .nm small { font-weight:normal; color:#b0496c; }
+.it .bs { display:flex; gap:4px; flex-wrap:wrap; }
+.it .bs button { font-size:12px; padding:3px 7px; }
+.empty { color:var(--soft); font-size:13px; }
+.wide { flex:1 1 100%; max-width:1180px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>✂ 裁缝铺</h1>
+  <span class="sub">画一格，桌面上那只身上就多一格♡</span>
+  <span id="link" class="off">正在找桌面上那只……</span>
+</header>
+<main>
+  <section class="card stage">
+    <div class="tabs">
+      <button class="tab on" id="tab-front"><b>身前这一层</b><span>盖在它身上：帽子、衣服、眼镜、手里拿的</span></button>
+      <button class="tab" id="tab-back"><b>身后这一层</b><span>藏在它身后：尾巴、翅膀、披风（身体会挡住）</span></button>
+    </div>
+    <div class="tools">
+      <span class="grp">
+      <button class="t on" data-tool="pen" title="画笔（键盘 B）">✏️ 画笔</button>
+      <button class="t rub" data-tool="erase" title="橡皮擦：点了它再点格子，就把那格擦掉（键盘 E；按住鼠标右键也是橡皮擦）">🧽 橡皮擦</button>
+      <button class="t" data-tool="fill" title="把连着的一片涂成这个颜色（键盘 G）">🪣 油漆桶</button>
+      <button class="t" data-tool="pick" title="点一格，拿走它的颜色（键盘 I）">💧 吸颜色</button>
+      </span><span class="grp">
+      <button class="t" id="size" title="笔的粗细：点一下换一档（1、2、3 对齐到一整格；0.5 是半格的细笔）">粗细 1</button>
+      <button class="t" id="mirror" title="左边画一笔，右边自己跟一笔（键盘 M）">左右对称</button>
+      </span><span class="grp">
+      <button class="t" id="undo" title="Ctrl+Z">撤回</button>
+      <button class="t" id="redo" title="Ctrl+Y">重来</button>
+      </span><span class="grp">
+      <button class="t" data-move="-1,0" title="这一层整个往左挪一格（粗细 0.5 时挪半格）">←</button>
+      <button class="t" data-move="0,-1" title="这一层整个往上挪一格（粗细 0.5 时挪半格）">↑</button>
+      <button class="t" data-move="0,1" title="这一层整个往下挪一格（粗细 0.5 时挪半格）">↓</button>
+      <button class="t" data-move="1,0" title="这一层整个往右挪一格（粗细 0.5 时挪半格）">→</button>
+      <button class="t" id="wipe">擦掉这一层</button>
+      </span>
+    </div>
+    <div id="wrap"><canvas id="cv" width="704" height="512"></canvas></div>
+    <div class="hint" id="hint">点格子就能画，粗细 1、2、3 都对齐到一整格。想画细的，把「粗细」点到 0.5。不知道从哪儿开始？下面衣柜里那件「小雨衣」点「拿出来改」看看。</div>
+    <div class="tip">套头的衣服把它的手和脚都盖住，衣服上画的手脚就会自己动。画错了：点上面的「🧽 橡皮擦」再点那一格，或者按住鼠标右键直接擦。在它身上拿身体的颜色盖住，也算擦掉♡</div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>颜色</h2>
+      <div class="pal" id="pal"></div>
+      <div class="mine">
+        <input type="color" id="any" value="#ff7fa8" title="自己挑一个颜色">
+        <span style="font-size:13px;color:var(--soft)">自己挑 · 刚用过的</span>
+        <div id="recent"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>穿上的样子</h2>
+      <div class="look">
+        <canvas id="pv" width="176" height="128"></canvas>
+        <div class="dots">
+          <button class="dot on" data-bg="#fff7ef" style="background:#fff7ef" title="浅色的地方"></button>
+          <button class="dot" data-bg="#6b665f" style="background:#6b665f" title="灰灰的地方"></button>
+          <button class="dot" data-bg="#1d2130" style="background:#1d2130" title="黑黑的地方"></button>
+        </div>
+      </div>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="live" checked> 画的时候，让桌面那只跟着试穿</label>
+    </div>
+    <div class="card">
+      <h2 id="formTitle">给这件起个名字</h2>
+      <input type="text" id="name" maxlength="12" placeholder="比如：小草莓围裙">
+      <label class="f" for="say">它穿着这件会说的话（一行一句，不写也行）</label>
+      <textarea id="say" placeholder="今天穿得真精神&#10;口袋里有一颗糖"></textarea>
+      <label class="f">它的小动作</label>
+      <div class="row" style="margin-top:0">
+        <button class="t on" data-act="">不动</button>
+        <button class="t" data-act="flap" title="身后那一层伸到身体两边外面的部分会一张一合，穿上还会飞起来一下">扇翅膀</button>
+        <button class="t" data-act="bob" title="身前那一层里，画在它头顶上面的会一颠一颠">头顶的一颠一颠</button>
+        <button class="t" data-act="wag" title="身后那一层伸到身体两边外面的部分会一上一下地摇，开心了甩得飞快">摇尾巴</button>
+      </div>
+      <div class="hint" id="actHint" style="margin-top:4px"></div>
+      <div class="row">
+        <button class="big" id="save">缝好啦，给它穿上</button>
+        <button class="big alt" id="saveNew" hidden>另存成新的一件</button>
+        <button class="t" id="fresh">重新画一件</button>
+      </div>
+      <div id="msg"></div>
+    </div>
+  </aside>
+
+  <section class="card wide">
+    <h2>衣柜 <span id="count" style="font-weight:normal;color:var(--soft)"></span></h2>
+    <div id="closet"><div class="empty">衣柜还空着，等你的第一件♡</div></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const GW = 88, GH = 64, X0 = -4, Y0 = -4, CELL = 8, Q = 4;          // 要跟 tailor.py 里的一样。一小格是它身上四分之一格，Q 小格是一整格
+const SIZES = [1, 2, 4, 6], SIZE_NAME = {1: "0.5", 2: "1", 4: "2", 6: "3"};
+const HOUSE = ["#d97757","#b85c3e","#2b1d18","#ffffff","#fff3d6","#e9cf9f","#f5c542","#c98a3a","#ff9a2e","#e8475f",
+               "#ff7fa8","#e58aa8","#f2a9c4","#ffd3e2","#7ec3f0","#d6efff","#3b5bdb","#a78bfa","#d8c8ff","#b8f0d8",
+               "#8fd17a","#5fa84a","#19a37f","#8b5a3c","#d9a77a","#7a4a3a","#8f8a99","#5d5868","#ddd5da","#c9b6c0"];
+const blank = () => Array.from({length: GH}, () => Array(GW).fill(null));
+const copy = g => g.map(r => r.slice());
+let L = {front: blank(), back: blank()};
+let cur = "front", tool = "pen", color = "#ff7fa8", size = 2, mirror = false, pvbg = "#fff7ef";
+let undo = [], redo = [], recent = [], editing = null, dirty = false, online = false, hover = null;
+let act = "";          // 这件的小动作
+let LOOK = {name: "小橙怪", body: [3, 3, 8, 6], legs: [[3, 9, 1, 2], [5, 9, 1, 2], [8, 9, 1, 2], [10, 9, 1, 2]], hands: [[1, 6, 2, 2], [11, 6, 2, 2]], eyes: [[4, 5, 1, 2], [9, 5, 1, 2]], color: "#d97757", eye: "#2b1d18"};          // 它的样子，连上以后换成 look.py 里写的
+const $ = id => document.getElementById(id);
+const cv = $("cv"), cx = cv.getContext("2d"), pv = $("pv"), px = pv.getContext("2d");
+
+// ---- 画什么都没穿的它（s 是它身上一整格有几个像素）
+function pet(c, s, alpha) {
+  const R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round((x - X0) * s), Math.round((y - Y0) * s), Math.round(w * s), Math.round(h * s)); };
+  c.globalAlpha = alpha;
+  for (const b of [LOOK.body, ...LOOK.legs, ...LOOK.hands]) R(...b, LOOK.color);
+  for (const b of LOOK.eyes) R(...b, LOOK.eye);
+  c.globalAlpha = 1;
+}
+function layer(c, g, u, alpha) {
+  c.globalAlpha = alpha;
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (g[j][i]) { c.fillStyle = g[j][i]; c.fillRect(i * u, j * u, u, u); }
+  c.globalAlpha = 1;
+}
+function render() {
+  const u = CELL;
+  for (let j = 0; j < GH / Q; j++) for (let i = 0; i < GW / Q; i++) { cx.fillStyle = (i + j) % 2 ? "#fbf1e6" : "#fffaf4"; cx.fillRect(i * u * Q, j * u * Q, u * Q, u * Q); }
+  layer(cx, L.back, u, cur === "back" ? 1 : 0.55);
+  pet(cx, u * Q, cur === "back" ? 0.5 : 1);
+  layer(cx, L.front, u, cur === "front" ? 1 : 0.5);
+  cx.lineWidth = 1;
+  const lineA = k => k % Q === 0 ? "rgba(122,74,58,.18)" : k % 2 === 0 ? "rgba(122,74,58,.09)" : size === 1 ? "rgba(122,74,58,.06)" : "";          // 平常只画一格一格的线；换到 0.5 的笔才多出最细的那层线
+  for (let i = 1; i < GW; i++) { if (!lineA(i)) continue; cx.strokeStyle = lineA(i); cx.beginPath(); cx.moveTo(i * u + .5, 0); cx.lineTo(i * u + .5, GH * u); cx.stroke(); }
+  for (let j = 1; j < GH; j++) { if (!lineA(j)) continue; cx.strokeStyle = lineA(j); cx.beginPath(); cx.moveTo(0, j * u + .5); cx.lineTo(GW * u, j * u + .5); cx.stroke(); }
+  const ground = (11 - Y0) * Q;
+  cx.setLineDash([6, 5]); cx.strokeStyle = "rgba(217,119,87,.7)"; cx.beginPath(); cx.moveTo(0, ground * u + .5); cx.lineTo(GW * u, ground * u + .5); cx.stroke();
+  if (mirror) { cx.strokeStyle = "rgba(229,138,168,.9)"; cx.beginPath(); cx.moveTo(GW / 2 * u + .5, 0); cx.lineTo(GW / 2 * u + .5, GH * u); cx.stroke(); }
+  cx.setLineDash([]);
+  cx.fillStyle = "rgba(217,119,87,.85)"; cx.font = "12px 'Microsoft YaHei UI',sans-serif"; cx.fillText("地面", 6, ground * u - 5);
+  if (hover) { cx.fillStyle = "rgba(43,29,24,.22)"; for (const [i, j] of brush(hover[0], hover[1])) cx.fillRect(i * u, j * u, u, u); }          // 这一笔会落在哪儿
+  // 穿上的样子：没有格子线，跟桌面上一样的叠法
+  px.fillStyle = pvbg; px.fillRect(0, 0, pv.width, pv.height);
+  layer(px, L.back, 2, 1); pet(px, 8, 1); layer(px, L.front, 2, 1);
+}
+function thumb(c, it) {
+  const x = c.getContext("2d"), g = k => it[k].map(r => r.map(v => v ? it.pal[v - 1] : null));
+  layer(x, g("back"), 2, 1); pet(x, 8, 1); layer(x, g("front"), 2, 1);
+}
+
+// ---- 画
+function brush(i, j) {          // 这一笔落在哪些小格上。粗细 1、2、3 的笔对齐到一整格（两小格一格），画出来整整齐齐；只有 0.5 的笔一小格一小格地画
+  const out = [], unit = size > 1 ? 2 : 1, n = size / unit, a = -Math.floor((n - 1) / 2);
+  const bi = Math.floor(i / unit), bj = Math.floor(j / unit);
+  for (let dj = 0; dj < n; dj++) for (let di = 0; di < n; di++) for (let v = 0; v < unit; v++) for (let w = 0; w < unit; w++) {
+    const x = (bi + a + di) * unit + w, y = (bj + a + dj) * unit + v;
+    if (x >= 0 && x < GW && y >= 0 && y < GH) { out.push([x, y]); if (mirror && GW - 1 - x !== x) out.push([GW - 1 - x, y]); }
+  }
+  return out;
+}
+function dab(i, j, col) { let ch = false; for (const [x, y] of brush(i, j)) if (L[cur][y][x] !== col) { L[cur][y][x] = col; ch = true; } return ch; }
+function line(a, b, col) {
+  let [x, y] = a, ch = false; const dx = Math.abs(b[0] - x), dy = Math.abs(b[1] - y), sx = x < b[0] ? 1 : -1, sy = y < b[1] ? 1 : -1; let e = dx - dy;
+  for (;;) { if (dab(x, y, col)) ch = true; if (x === b[0] && y === b[1]) break; const e2 = e * 2; if (e2 > -dy) { e -= dy; x += sx; } if (e2 < dx) { e += dx; y += sy; } }
+  return ch;
+}
+function flood(i, j, col) {
+  const g = L[cur], from = g[j][i]; if (from === col) return false;
+  const st = [[i, j]];
+  while (st.length) { const [x, y] = st.pop(); if (x < 0 || y < 0 || x >= GW || y >= GH || g[y][x] !== from) continue; g[y][x] = col; st.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+  if (mirror) { const m = GW - 1 - i; if (g[j][m] === from && from !== col) { const s2 = [[m, j]]; while (s2.length) { const [x, y] = s2.pop(); if (x < 0 || y < 0 || x >= GW || y >= GH || g[y][x] !== from) continue; g[y][x] = col; s2.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); } } }
+  return true;
+}
+const snap = () => ({front: copy(L.front), back: copy(L.back)});
+function remember() { undo.push(snap()); if (undo.length > 80) undo.shift(); redo = []; }
+function changed() { dirty = true; render(); buttons(); tryOn(); }
+function at(e) { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * GW), Math.floor((e.clientY - r.top) / r.height * GH)]; }
+const inside = p => p[0] >= 0 && p[0] < GW && p[1] >= 0 && p[1] < GH;
+let down = null;
+cv.addEventListener("contextmenu", e => e.preventDefault());
+cv.addEventListener("pointerdown", e => {
+  const p = at(e); if (!inside(p)) return;
+  cv.setPointerCapture(e.pointerId);
+  const rub = e.button === 2 || tool === "erase";
+  if (tool === "pick" && e.button !== 2) {
+    const c = L[cur][p[1]][p[0]] || L[cur === "front" ? "back" : "front"][p[1]][p[0]];
+    if (c) { setColor(c); setTool("pen"); } else say("这一格是空的，没有颜色可以拿");
+    return;
+  }
+  remember();
+  if (tool === "fill" && e.button !== 2) { if (flood(p[0], p[1], color)) { used(color); changed(); } else undo.pop(); return; }
+  down = {last: p, col: rub ? null : color, ch: false};
+  if (dab(p[0], p[1], down.col)) down.ch = true;
+  render();
+});
+cv.addEventListener("pointermove", e => {
+  const p = at(e); hover = inside(p) ? p : null;
+  if (down && inside(p)) { if (line(down.last, p, down.col)) down.ch = true; down.last = p; }
+  render();
+});
+function lift() { if (!down) return; if (down.ch) { if (down.col) used(down.col); changed(); } else undo.pop(); down = null; }
+cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift);
+cv.addEventListener("pointerleave", () => { hover = null; render(); });
+
+// ---- 工具、颜色
+function setTool(t) { tool = t; document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("on", b.dataset.tool === t)); }
+function setColor(c) { color = c.toLowerCase(); $("any").value = color; document.querySelectorAll(".sw").forEach(b => b.classList.toggle("on", b.dataset.c === color)); }
+function used(c) { recent = [c, ...recent.filter(x => x !== c)].slice(0, 8); const box = $("recent"); box.textContent = ""; for (const x of recent) box.appendChild(swatch(x)); setColor(color); }
+function swatch(c) { const b = document.createElement("button"); b.className = "sw"; b.dataset.c = c; b.style.background = c; b.title = c; b.onclick = () => { setColor(c); if (tool !== "fill") setTool("pen"); }; return b; }
+for (const c of HOUSE) $("pal").appendChild(swatch(c));
+$("any").addEventListener("input", e => { setColor(e.target.value); if (tool !== "fill") setTool("pen"); });
+document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => setTool(b.dataset.tool));
+$("size").onclick = () => { size = SIZES[(SIZES.indexOf(size) + 1) % SIZES.length]; $("size").textContent = "粗细 " + SIZE_NAME[size]; render(); };
+$("mirror").onclick = () => { mirror = !mirror; $("mirror").classList.toggle("on", mirror); render(); };
+function setLayer(k) { cur = k; $("tab-front").classList.toggle("on", k === "front"); $("tab-back").classList.toggle("on", k === "back");
+  $("hint").textContent = k === "back" ? "现在画的是身后这一层：它的身子先变淡了给你看，真穿上的时候身子会把后面挡住。" : "现在画的是身前这一层：涂到眼睛上，眼睛就被盖住啦（想画眼镜就涂上去）。"; render(); }
+$("tab-front").onclick = () => setLayer("front"); $("tab-back").onclick = () => setLayer("back");
+function back1() { if (!undo.length) return; redo.push(snap()); L = undo.pop(); changed(); }
+function fwd1() { if (!redo.length) return; undo.push(snap()); L = redo.pop(); changed(); }
+$("undo").onclick = back1; $("redo").onclick = fwd1;
+document.querySelectorAll("[data-move]").forEach(b => b.onclick = () => {
+  const step = size > 1 ? 2 : 1;          // 平常一下挪一整格；换到 0.5 的笔一下挪半格
+  const [dx, dy] = b.dataset.move.split(",").map(v => Number(v) * step), g = L[cur], n = blank(); let any = false;
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (g[j][i]) { any = true; const x = i + dx, y = j + dy; if (x >= 0 && x < GW && y >= 0 && y < GH) n[y][x] = g[j][i]; }
+  if (!any) return; remember(); L[cur] = n; changed();
+});
+const count = g => g.reduce((s, r) => s + r.filter(Boolean).length, 0);
+let wipeArm = 0;
+$("wipe").onclick = () => {
+  if (!count(L[cur])) return;
+  if (Date.now() - wipeArm > 3000) { wipeArm = Date.now(); $("wipe").textContent = "真的擦？再点一下"; setTimeout(() => { $("wipe").textContent = "擦掉这一层"; }, 3000); return; }
+  wipeArm = 0; $("wipe").textContent = "擦掉这一层"; remember(); L[cur] = blank(); changed();
+};
+function buttons() { $("undo").disabled = !undo.length; $("redo").disabled = !redo.length; }
+document.addEventListener("keydown", e => {
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? fwd1() : back1(); }
+  else if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); fwd1(); }
+  else if (e.ctrlKey || e.metaKey || e.altKey) return;
+  else if (k === "b") setTool("pen"); else if (k === "e") setTool("erase"); else if (k === "g") setTool("fill"); else if (k === "i") setTool("pick");
+  else if (k === "m") $("mirror").click();
+});
+document.querySelectorAll(".dot").forEach(b => b.onclick = () => { pvbg = b.dataset.bg; document.querySelectorAll(".dot").forEach(x => x.classList.toggle("on", x === b)); render(); });
+
+// ---- 跟桌面上那只说话
+function pack(id) {
+  const pal = [], idx = new Map();
+  const conv = g => g.map(r => r.map(c => { if (!c) return 0; if (!idx.has(c)) { pal.push(c); idx.set(c, pal.length); } return idx.get(c); }));
+  const front = conv(L.front), back = conv(L.back);
+  return {id: id || "", name: $("name").value.trim(), say: $("say").value.split("\n").map(s => s.trim()).filter(Boolean), pal, front, back, act};
+}
+async function api(what, body) {
+  const r = await fetch("/api/" + what, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+  if (!r.ok) throw new Error("" + r.status);
+  return r.json();
+}
+let sayT = 0;
+function say(s) { $("msg").textContent = s; clearTimeout(sayT); sayT = setTimeout(() => { $("msg").textContent = ""; }, 6000); }
+function setOnline(v) { online = v; $("link").className = v ? "" : "off"; $("link").textContent = v ? "桌面上的" + LOOK.name + "连着呢♡" : LOOK.name + "不在家：画可以画，要它出来了才能穿、才能存"; }
+let tryT = 0, trying = false;
+function tryOn() {          // 每画一笔：开着试穿就让桌面那只跟着穿；不管开没开，没缝完的这件都递过去留一份（网页关了再开还在）
+  if (!online) return;
+  clearTimeout(tryT);
+  tryT = setTimeout(async () => {
+    try {
+      if (!count(L.front) && !count(L.back)) { if (trying) { trying = false; await api("stop"); } await api("drop"); return; }
+      if ($("live").checked) { await api("try", pack(editing)); trying = true; }
+      else await api("keep", pack(editing));
+    } catch (e) { setOnline(false); }
+  }, 220);
+}
+$("live").onchange = () => { if (!$("live").checked && trying) { trying = false; api("stop").catch(() => {}); } tryOn(); };
+$("name").addEventListener("input", () => { dirty = true; tryOn(); }); $("say").addEventListener("input", () => { dirty = true; tryOn(); });
+async function restore() {          // 上回没缝完的那件：画布还空着就拿回来接着画
+  try {
+    const r = await fetch("/api/draft"); if (!r.ok) return; const d = (await r.json()).draft;
+    if (!d || count(L.front) || count(L.back)) return;
+    const g = k => d[k].map(r => r.map(v => v ? d.pal[v - 1] : null));
+    L = {front: g("front"), back: g("back")}; undo = []; redo = [];
+    editing = items.some(it => it.id === d.id) ? d.id : null; dirty = true; setAct(d.act);
+    $("name").value = d.name === "我缝的" && !editing ? "" : d.name; $("say").value = (d.say || []).join("\n");
+    form(); render(); buttons(); closetMarks(); say("上回没缝完的那件，给你留着呢♡");
+  } catch (e) {}
+}
+setInterval(() => { if (trying && online) api("ping").catch(() => setOnline(false)); }, 20000);
+addEventListener("pagehide", () => { if (trying) navigator.sendBeacon("/api/stop", new Blob(["{}"], {type: "application/json"})); });
+addEventListener("beforeunload", e => { if (dirty && (count(L.front) || count(L.back))) { e.preventDefault(); e.returnValue = ""; } });
+
+async function save(asNew) {
+  if (!count(L.front) && !count(L.back)) return say("还一格都没画呢，先画几格嘛");
+  if (!$("name").value.trim()) { $("name").focus(); return say("给这件起个名字再缝嘛"); }
+  if (!online) return say("它不在家，存不了……先双击 start.bat 把它叫出来");
+  try {
+    const r = await api("save", pack(asNew ? "" : editing));
+    if (!r.ok) return say(r.why || "没缝上");
+    editing = r.id; dirty = false; trying = false; say("缝好啦，它穿上了♡"); await closet(); form();
+  } catch (e) { setOnline(false); say("没递过去……它是不是回窝了"); }
+}
+$("save").onclick = () => save(false); $("saveNew").onclick = () => save(true);
+const ACT_HINT = {flap: "扇翅膀：画在身后那层、伸到它身体两边外面的会一张一合。", bob: "一颠一颠：画在身前那层、它头顶上面的会轻轻颠。", wag: "摇尾巴：画在身后那层、伸到它身体两边外面的会摇，开心了甩得飞快。"};
+function setAct(a) {
+  act = a || "";
+  document.querySelectorAll("[data-act]").forEach(b => b.classList.toggle("on", b.dataset.act === act));
+  $("actHint").textContent = ACT_HINT[act] || "";
+}
+document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => { setAct(b.dataset.act); dirty = true; tryOn(); });
+function form() {
+  $("formTitle").textContent = editing ? "正在改这一件" : "给这件起个名字";
+  $("save").textContent = editing ? "改好啦，给它穿上" : "缝好啦，给它穿上";
+  $("saveNew").hidden = !editing;
+}
+let freshArm = 0;
+$("fresh").onclick = () => {
+  if (dirty && (count(L.front) || count(L.back)) && Date.now() - freshArm > 3000) { freshArm = Date.now(); $("fresh").textContent = "这件还没缝，真的不要了？再点一下"; setTimeout(() => { $("fresh").textContent = "重新画一件"; }, 3000); return; }
+  freshArm = 0; $("fresh").textContent = "重新画一件";
+  L = {front: blank(), back: blank()}; undo = []; redo = []; editing = null; dirty = false; $("name").value = ""; $("say").value = ""; setAct("");
+  if (trying) { trying = false; api("stop").catch(() => {}); }
+  api("drop").catch(() => {});
+  form(); render(); buttons(); closetMarks();
+};
+let items = [], wearing = "";
+function closetMarks() { document.querySelectorAll(".it").forEach(d => d.classList.toggle("on", d.dataset.id === editing)); }
+async function closet() {
+  let d;
+  try { const r = await fetch("/api/all"); if (!r.ok) throw 0; d = await r.json(); setOnline(true); } catch (e) { setOnline(false); return; }
+  items = d.items; wearing = d.wearing || "";
+  const box = $("closet"); box.textContent = "";
+  $("count").textContent = items.length ? "（" + items.length + " 件，都在它右键的「换装扮」里）" : "";
+  if (!items.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "衣柜还空着，等你的第一件♡"; box.appendChild(e); return; }
+  for (const it of items) {
+    const div = document.createElement("div"); div.className = "it"; div.dataset.id = it.id;
+    const c = document.createElement("canvas"); c.width = 176; c.height = 128; thumb(c, it); div.appendChild(c);
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = it.name;
+    if (it.id === wearing) { const s = document.createElement("small"); s.textContent = " 穿着呢"; nm.appendChild(s); }
+    div.appendChild(nm);
+    const bs = document.createElement("div"); bs.className = "bs";
+    const B = (txt, fn) => { const b = document.createElement("button"); b.className = "t"; b.textContent = txt; b.onclick = () => fn(b); bs.appendChild(b); return b; };
+    B("穿上", async () => { try { const r = await api("wear", {id: it.id}); say(r.ok ? "它穿上「" + it.name + "」啦♡" : r.why); trying = false; closet(); } catch (e) { setOnline(false); } });
+    B("拿出来改", b => {
+      if (dirty && (count(L.front) || count(L.back)) && b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "手上这件还没缝，再点一下"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "拿出来改"; }, 3000); return; }
+      const g = k => it[k].map(r => r.map(v => v ? it.pal[v - 1] : null));
+      L = {front: g("front"), back: g("back")}; undo = []; redo = []; editing = it.id; dirty = false; $("name").value = it.name; $("say").value = (it.say || []).join("\n"); setAct(it.act);
+      form(); render(); buttons(); closetMarks(); scrollTo({top: 0, behavior: "smooth"}); tryOn();
+    });
+    B("拆掉", async b => {
+      if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "真的拆？再点一下"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "拆掉"; }, 3000); return; }
+      try { const r = await api("del", {id: it.id}); if (!r.ok) return say(r.why); if (editing === it.id) { editing = null; form(); } say("拆掉啦"); closet(); } catch (e) { setOnline(false); }
+    });
+    div.appendChild(bs); box.appendChild(div);
+  }
+  closetMarks();
+}
+async function meet() { try { const r = await fetch("/api/look"); if (r.ok) { LOOK = await r.json(); render(); } } catch (e) {} }
+setColor(color); render(); buttons(); form(); meet().then(closet).then(restore);
+setInterval(() => { if (!online) closet(); }, 5000);
+</script>
+</body>
+</html>
